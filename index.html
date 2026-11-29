@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ХК Торпедо Нижний Новгород — фан-сайт</title>
+<style>
+:root{--bg:#f1e6d0;--fg:#0f1f3d;--card:#0f1f3d;--sub:#1b3260;--line:#d9c9a8;--head:#0f1f3d;--red:#c8102e;--win:#2e7d32;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0a1226;--fg:#f1e6d0;--card:#16284d;--sub:#d9c9a8;--line:#2a3d68;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0a1226;--fg:#f1e6d0;--card:#16284d;--sub:#d9c9a8;--line:#2a3d68;color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 80px)}
+body{font-family:'Segoe UI',Arial,sans-serif;background:var(--bg);color:var(--fg);min-height:100vh}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--head);z-index:10}
+header{background:var(--head);color:#f1e6d0;display:flex;align-items:center;justify-content:space-between;padding:12px 20px;border-bottom:4px solid var(--red);position:sticky;top:env(safe-area-inset-top,0px);z-index:11}
+.logo{display:flex;align-items:center;gap:12px;font-weight:800;font-size:1.25rem;letter-spacing:1px}
+.emblem{width:46px;height:46px;border-radius:50%;background:#525d97 url(data:image/jpeg;base64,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) center/cover no-repeat;flex:none;border:3px solid var(--red)}
+.emblem.big{width:130px;height:130px;margin:0 auto 16px;border-width:5px}
+.burger{background:none;border:none;cursor:pointer;width:36px;height:28px;display:flex;flex-direction:column;justify-content:space-between}
+.burger span{display:block;height:4px;background:#f1e6d0;border-radius:2px}
+.burger:focus-visible,nav a:focus-visible,.tab:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+nav{position:fixed;top:0;right:-290px;width:270px;height:100%;background:#1b3260;padding:calc(env(safe-area-inset-top,0px) + 80px) 20px 20px;transition:right .3s ease;z-index:20}
+nav.open{right:0}
+nav a{display:block;background:#f1e6d0;color:#0f1f3d;text-decoration:none;font-weight:700;padding:14px 16px;margin-bottom:12px;border-radius:8px;border-left:6px solid var(--red)}
+.overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:15}
+.overlay.show{display:block}
+main{max-width:900px;margin:0 auto;padding:28px 18px 50px}
+.hero{text-align:center;margin-bottom:28px}
+.hero h1{font-size:1.9rem;margin-bottom:6px}
+.hero p{color:var(--sub)}
+section.block{margin-bottom:46px}
+h2{font-size:1.45rem;margin-bottom:16px;border-left:6px solid var(--red);padding-left:12px}
+h3{margin:20px 0 10px;color:var(--sub)}
+.tabs{display:flex;justify-content:center;gap:10px;margin-bottom:22px}
+.tab{padding:10px 20px;border:2px solid var(--fg);background:transparent;color:var(--fg);font-weight:700;border-radius:24px;cursor:pointer;font-size:.95rem}
+.tab.active{background:var(--fg);color:var(--bg)}
+.match{background:var(--card);color:#f1e6d0;border-radius:12px;padding:15px 18px;margin-bottom:12px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.date{font-size:.85rem;color:#d9c9a8}
+.teams{font-weight:700;font-size:1.02rem}
+.score,.time{font-weight:800;padding:8px 14px;border-radius:8px;min-width:78px;text-align:center}
+.score{background:var(--red);color:#fff}
+.score.win{background:var(--win)}
+.time{background:#f1e6d0;color:#0f1f3d}
+.hidden{display:none}
+.note{font-size:.85rem;color:var(--sub);margin-top:8px}
+.players{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.player{background:var(--card);color:#f1e6d0;border-radius:10px;padding:11px 14px;display:flex;align-items:center;gap:12px}
+.num{background:var(--red);color:#fff;font-weight:800;min-width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-size:.95rem}
+.num.empty{background:#d9c9a8;color:#0f1f3d}
+.pname{font-weight:600}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.card{background:var(--card);color:#f1e6d0;border-radius:12px;padding:14px 6px;text-align:center;font-size:.85rem}
+.card b{display:block;font-size:1.7rem;color:#fff}
+.card.red{background:var(--red)}
+.row{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.rname{width:140px;font-weight:600;font-size:.9rem}
+.bar{flex:1;height:22px;background:var(--line);border-radius:6px;overflow:hidden}
+.fill{height:100%;background:var(--fg)}
+.rval{width:26px;text-align:right;font-weight:800}
+.facts li{margin:0 0 8px 20px}
+.tbl-wrap{overflow-x:auto;border-radius:10px}
+.tbl{width:100%;border-collapse:collapse;font-size:.85rem}
+.tbl th,.tbl td{padding:8px 6px;text-align:center}
+.tbl th{background:var(--head);color:#f1e6d0}
+.tbl th:nth-child(2),.tbl td:nth-child(2){text-align:left}
+.tbl td{border-bottom:1px solid var(--line)}
+.tbl tr.cut td{border-bottom:3px solid var(--fg)}
+.tbl tr.me td{background:var(--red);color:#fff;font-weight:800}
+.news{background:var(--card);color:#f1e6d0;border-radius:12px;padding:16px 18px;margin-bottom:12px;border-left:6px solid var(--red)}
+.news h4{margin:4px 0 6px;font-size:1.05rem}
+footer{background:var(--head);color:#d9c9a8;text-align:center;padding:18px;font-size:.85rem}
+@media (prefers-reduced-motion:reduce){nav{transition:none}html{scroll-behavior:auto}}
+.news-item {
+  display: block;
+  padding: 10px 12px;
+  margin-bottom: 8px;
+  background: #f3ead7;
+  color: #0b1f4b;
+  text-decoration: none;
+  border-left: 4px solid #0b1f4b;
+  border-radius: 4px;
+}
+.news-item:hover {
+  border-left-color: #c8102e;
+}
+
+.player{cursor:pointer}
+.player:hover{outline:2px solid var(--red)}
+.pm{position:fixed;inset:0;z-index:30;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(0,0,0,.6)}
+.pm.show{display:flex}
+.pm-box{background:var(--card);color:#f1e6d0;border-radius:16px;max-width:420px;width:100%;max-height:85vh;overflow:auto;padding:22px 20px 18px;position:relative;border-top:5px solid var(--red)}
+.pm-x{position:absolute;top:6px;right:12px;background:none;border:none;color:#f1e6d0;font-size:2rem;cursor:pointer;line-height:1}
+.pm-photo{width:130px;height:130px;border-radius:50%;object-fit:cover;object-position:top;display:block;margin:0 auto 12px;border:3px solid var(--red);background:#1b3260}
+.pm h3{margin:0 0 4px;color:#fff;text-align:center;font-size:1.25rem}
+.pm-sub{text-align:center;color:#d9c9a8;margin-bottom:14px}
+.pm-row{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px solid rgba(241,230,208,.2)}
+.pm-row span:first-child{color:#d9c9a8}
+.pm-row span:last-child{font-weight:700;text-align:right}
+.pm details{margin-top:12px;font-size:.75rem;color:#d9c9a8}
+.pm pre{white-space:pre-wrap;word-break:break-all;margin-top:6px}
+
+#results .match{cursor:pointer}
+#results .match:hover{outline:2px solid var(--red)}
+.mt-h{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:14px 0 6px;color:#fff;font-weight:800}
+.mt-big{font-size:2rem;text-align:center;margin:6px 0;font-weight:800;color:#fff}
+.mt-ev{display:flex;gap:10px;padding:7px 0;border-top:1px solid rgba(241,230,208,.2);font-size:.92rem}
+.mt-ev b{min-width:48px;color:#d9c9a8}
+.mt-pre{font-size:.72rem;color:#d9c9a8;margin-top:6px}
+.mt-score{display:flex;align-items:center;justify-content:center;gap:16px;margin:8px 0}
+.mt-score img{width:56px;height:56px;object-fit:contain}
+.mt-link{display:block;text-align:center;margin-top:14px;padding:12px;background:var(--red);color:#fff;border-radius:10px;text-decoration:none;font-weight:700}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo"><div class="emblem" role="img" aria-label="Эмблема Торпедо"></div><span>ТОРПЕДО</span></div>
+  <button class="burger" id="burger" aria-label="Меню"><span></span><span></span><span></span></button>
+</header>
+<div class="overlay" id="overlay"></div>
+<nav id="menu">
+  <a href="#matches">Матчи</a>
+  <a href="#roster">Состав</a>
+  <a href="#schedule">Расписание матчей</a>
+  <a href="#table">Таблица КХЛ</a>
+  <a href="#stats">Статистика</a>
+  <a href="#news">Новости</a>
+</nav>
+<main>
+  <section class="hero">
+    <div class="emblem big" role="img" aria-label="Эмблема Торпедо"></div>
+    <h1>ХК Торпедо Нижний Новгород</h1>
+    <p>Неофициальный сайт болельщиков · Сезон КХЛ 2026/27</p>
+  </section>
+<section class="block" id="matches">
+  <div class="tabs">
+    <button class="tab active" data-t="upcoming">Будущие матчи</button>
+    <button class="tab" data-t="results">Результаты</button>
+  </div>
+  <div id="upcoming"><p class="note">Загрузка…</p></div>
+  <div id="results" class="hidden"></div>
+  <p class="note">Счёт указан в порядке «хозяева — гости». Зелёным выделены победы Торпедо. <span id="status"></span></p>
+</section>
+
+<section class="block" id="roster">
+  <h2>Состав</h2>
+  <div id="players"></div>
+  <p class="note">Главный тренер: Алексей Исаков. Состав обновляется автоматически, возможны изменения.</p>
+</section>
+
+<section class="block" id="schedule">
+  <h2>Расписание матчей</h2>
+  <div id="sched"></div>
+  <p class="note">Время начала московское, по календарю КХЛ, оно может меняться.</p>
+</section>
+
+<section class="block" id="table">
+  <h2>Таблица КХЛ</h2>
+  <div id="tables"></div>
+  <p class="note">И — игры, В — победы, П — поражения (с овертаймом и буллитами), Ш — шайбы, О — очки. Первые восемь мест в каждой конференции ведут в плей-офф.</p>
+</section>
+
+<section class="block" id="stats">
+  <h2>Статистика сезона</h2>
+  <div class="cards" id="cards"></div>
+  <p class="note" id="place"></p>
+  <h3>Лучшие игроки команды по очкам</h3>
+  <div class="tbl-wrap"><table class="tbl" id="pstats"></table></div>
+  <p class="note">И — игры, Г — голы, П — передачи, О — очки (голы + передачи). Показаны полевые игроки, данные обновляются автоматически.</p>
+</section>
+
+<section class="block" id="news">
+  <h2>Новости</h2>
+  <p class="note" style="margin-bottom:14px">Свежие новости клуба публикуются на официальных страницах Торпедо.</p>
+  <div id="news-list">
+    <a class="news-item" href="https://hctorpedo.ru/news/" target="_blank" rel="noopener">Новости на официальном сайте клуба</a>
+    <a class="news-item" href="https://t.me/torpedonn" target="_blank" rel="noopener">Официальный Telegram-канал</a>
+    <a class="news-item" href="https://vk.com/torpedonn" target="_blank" rel="noopener">Официальная группа ВКонтакте</a>
+  </div>
+</section>
+</main>
+<footer>© 2026 Фан-сайт ХК Торпедо Нижний Новгород. Неофициальный проект болельщиков.</footer>
+
+<div class="pm" id="pmodal" aria-hidden="true"><div class="pm-box" role="dialog" aria-modal="true"><button class="pm-x" id="pmx" aria-label="Закрыть">×</button><div id="pbody"></div></div></div>
+
+<script>
+const API = 'https://khl.api.webcaster.pro/api/khl_mobile/';
+const CK = 'torpedo-live-v2';
+const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const num = v => { if (v == null || v === '') return null; const n = Number(String(v).replace(',', '.').replace('%', '')); return Number.isFinite(n) ? n : null; };
+const n0 = v => num(v) || 0;
+const same = (a, b) => a != null && b != null && String(a) === String(b);
+const wins = t => n0(t.w) + n0(t.otw) + n0(t.sow);
+const losses = t => n0(t.l) + n0(t.otl) + n0(t.sol);
+const hasScore = v => typeof v === 'string' && /^\d+\s*:\s*\d+$/.test(v.trim());
+const isMe = t => /торпедо/i.test((t && t.name) || '');
+const ev = g => g.event || g;
+const tsOf = e => { const v = num(e.start_at); return v == null ? 0 : (v < 1e11 ? v * 1000 : v); };
+let teamId = null, lastData = null, slot = Promise.resolve(), lastReq = 0;
+
+/* ---------- запросы (не чаще раза в 0,7 с) ---------- */
+function get(path, params) {
+  const run = slot.then(async () => {
+    const wait = Math.max(0, 700 - (Date.now() - lastReq));
+    if (wait) await new Promise(r => setTimeout(r, wait));
+    lastReq = Date.now();
+  });
+  slot = run.catch(() => {});
+  return run.then(async () => {
+    const u = new URL(path, API);
+    Object.entries(params || {}).forEach(([k, v]) => [].concat(v).forEach(x => u.searchParams.append(k, x)));
+    const ctl = new AbortController();
+    const timer = setTimeout(() => ctl.abort(), 15000);
+    try {
+      const r = await fetch(u, { credentials: 'omit', cache: 'no-store', signal: ctl.signal });
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return await r.json();
+    } finally { clearTimeout(timer); }
+  });
+}
+function pickSeason(data) {
+  if (!Array.isArray(data)) throw new Error('format');
+  const list = data.filter(s => s.tables && Array.isArray(s.tables.championship) && s.tables.championship.length).sort((a, b) => b.season.localeCompare(a.season));
+  if (!list.length) throw new Error('no table');
+  return list[0];
+}
+async function loadGames(stageId, tid) {
+  const all = [];
+  for (let page = 1; page <= 30; page++) {
+    const body = await get('events_v2.json', { stage_id: stageId, page: page, 'q[team_a_or_team_b_in][]': tid, locale: 'ru' });
+    if (!Array.isArray(body) || !body.length) break;
+    all.push(...body);
+    if (body.length < 16) break;
+  }
+  return all;
+}
+async function loadPlayers(stageId, tid) {
+  const r = await get('team_v2.json', { id: tid, stage_id: stageId, locale: 'ru' });
+  const roster = (r && r.team && r.team.players) || [];
+  const ids = [...new Set(roster.map(x => (x.player || x).id))];
+  const stats = [];
+  for (let i = 0; i < ids.length; i += 12) {
+    const res = await get('players_v2.json', { stage_id: stageId, locale: 'ru', 'q[id_in][]': ids.slice(i, i + 12) });
+    if (Array.isArray(res)) stats.push(...res);
+  }
+  return { roster: roster, stats: stats };
+}
+
+/* ---------- таблицы и карточки ---------- */
+function groupsOf(season) {
+  const rows = season.tables.championship, w = season.tables.west, e = season.tables.east;
+  const key = t => String(t.khl_id != null ? t.khl_id : t.id);
+  if (Array.isArray(w) && w.length && Array.isArray(e) && e.length) {
+    const pick = list => list.map(x => rows.find(r => key(r) === key(x))).filter(Boolean);
+    return [['Западная конференция', pick(w), 7], ['Восточная конференция', pick(e), 7]];
+  }
+  return [['Общая таблица', rows, -1]];
+}
+function renderTables(season) {
+  const head = '<tr><th>№</th><th>Команда</th><th>И</th><th>В</th><th>П</th><th>Ш</th><th>О</th></tr>';
+  $('tables').innerHTML = groupsOf(season).map(([title, list, cut]) =>
+    '<h3>' + title + '</h3><div class="tbl-wrap"><table class="tbl">' + head + list.map((t, i) =>
+      `<tr class='${isMe(t) ? 'me ' : ''}${i === cut ? 'cut' : ''}'><td>${i + 1}</td><td>${esc(t.name)}</td><td>${esc(t.gp)}</td><td>${wins(t)}</td><td>${losses(t)}</td><td>${esc(t.gf)}-${esc(t.ga)}</td><td>${esc(t.pts)}</td></tr>`
+    ).join('') + '</table></div>'
+  ).join('');
+}
+function renderCards(season) {
+  const me = season.tables.championship.find(isMe);
+  if (!me) return;
+  $('cards').innerHTML = [['игр', n0(me.gp)], ['побед', wins(me)], ['поражений', losses(me)]].map(([l, v]) => `<div class='card'><b>${v}</b>${l}</div>`).join('') + `<div class='card red'><b>${n0(me.pts)}</b>очков</div>`;
+  const g = groupsOf(season).find(([, list]) => list.some(isMe));
+  const place = g ? g[1].findIndex(isMe) + 1 : 0;
+  $('place').textContent = place ? 'Торпедо занимает ' + place + '-е место (' + g[0].toLowerCase() + ').' : '';
+}
+
+/* ---------- матчи ---------- */
+function matchHtml(g) {
+  const e = ev(g), a = e.team_a || {}, b = e.team_b || {};
+  const home = same(a.id, teamId);
+  const t = tsOf(e);
+  const d = t ? new Date(t).toLocaleDateString('ru-RU', { day: 'numeric', month: 'long', timeZone: 'Europe/Moscow' }) : '—';
+  const hm = t ? new Date(t).toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Moscow' }) : '—';
+  const state = e.game_state_key;
+  let right;
+  if (state === 'not_yet_started') {
+    right = `<div class='time'>${hm}</div>`;
+  } else {
+    const m = hasScore(e.score) ? e.score.trim().match(/^(\d+)\s*:\s*(\d+)$/) : null;
+    const own = m ? Number(m[home ? 1 : 2]) : null, opp = m ? Number(m[home ? 2 : 1]) : null;
+    const win = state === 'finished' && own != null && own > opp;
+    const extra = e.scores && hasScore(e.scores.bullitt) ? ' Б' : e.scores && hasScore(e.scores.overtime) ? ' ОТ' : '';
+    right = `<div class='score${win ? ' win' : ''}'>${m ? m[1] + ' : ' + m[2] : '—'}${extra}</div>`;
+  }
+  const live = state === 'in_progress' ? ' · идёт матч' : '';
+  return `<div class='match' data-gid='${esc(e.id)}'${state === 'finished' ? " tabindex='0' role='button'" : ''}><div><div class='date'>${d} · ${home ? 'Волга-Арена' : 'Выезд'}${live}</div><div class='teams'>${esc(a.name)} — ${esc(b.name)}</div></div>${right}</div>`;
+}
+function renderGames(games) {
+  const upc = games.filter(g => ev(g).game_state_key !== 'finished').sort((x, y) => tsOf(ev(x)) - tsOf(ev(y)));
+  const fin = games.filter(g => ev(g).game_state_key === 'finished').sort((x, y) => tsOf(ev(y)) - tsOf(ev(x)));
+  const empty = txt => '<p class="note">' + txt + '</p>';
+  $('upcoming').innerHTML = upc.slice(0, 5).map(matchHtml).join('') || empty('Ближайших матчей пока нет');
+  $('results').innerHTML = fin.slice(0, 10).map(matchHtml).join('') || empty('Результатов пока нет');
+  $('sched').innerHTML = upc.slice(5, 20).map(matchHtml).join('') || empty('Дальнейший календарь пока не опубликован');
+}
+
+/* ---------- состав и игроки ---------- */
+function renderRoster(list) {
+  const groups = [['Вратари', 'goaltender'], ['Защитники', 'defensemen'], ['Нападающие', 'forward']];
+  const ps = list.map(x => x.player || x);
+  $('players').innerHTML = groups.map(([title, role]) => {
+    const g = ps.filter(p => p.role_key === role).sort((a, b) => n0(a.shirt_number) - n0(b.shirt_number));
+    if (!g.length) return '';
+    return '<h3>' + title + '</h3><div class="players">' + g.map(p => {
+      const n = num(p.shirt_number);
+      return `<div class='player' data-id='${esc(p.id)}' tabindex='0' role='button'><div class='num${n == null ? ' empty' : ''}'>${n == null ? '—' : n}</div><div class='pname'>${esc(p.name)}</div></div>`;
+    }).join('') + '</div>';
+  }).join('') || '<p class="note">Состав пока не загружен</p>';
+}
+const statMap = p => { const m = {}; (p.stats || []).forEach(s => { if (s && typeof s.id === 'string') m[s.id] = num(s.val); }); return m; };
+const st = v => v == null ? '—' : v;
+function renderStats(list) {
+  const rows = list.map(i => i.player || i).filter(p => p.role_key !== 'goaltender').map(p => ({ p: p, s: statMap(p) })).filter(x => n0(x.s.gp) > 0).sort((a, b) => n0(b.s.pts) - n0(a.s.pts) || n0(b.s.g) - n0(a.s.g)).slice(0, 15);
+  $('pstats').innerHTML = '<tr><th>№</th><th>Игрок</th><th>И</th><th>Г</th><th>П</th><th>О</th><th>+/−</th></tr>' + rows.map(({ p, s }) =>
+    `<tr><td>${st(num(p.shirt_number))}</td><td>${esc(p.name)}</td><td>${st(s.gp)}</td><td>${st(s.g)}</td><td>${st(s.a)}</td><td>${st(s.pts)}</td><td>${st(s.pm)}</td></tr>`).join('');
+}
+
+/* ---------- главный цикл ---------- */
+function saveCache(d) { try { localStorage.setItem(CK, JSON.stringify(d)); } catch (e) {} }
+function readCache() { try { return JSON.parse(localStorage.getItem(CK)); } catch (e) { return null; } }
+function renderAll(d, stale) {
+  teamId = d.teamId;
+  lastData = d;
+  try { renderTables(d.season); renderCards(d.season); } catch (e) {}
+  if (d.games) try { renderGames(d.games); } catch (e) {}
+  if (d.roster) try { renderRoster(d.roster); } catch (e) {}
+  if (d.stats) try { renderStats(d.stats); } catch (e) {}
+  $('status').textContent = stale
+    ? 'Показана сохранённая копия от ' + new Date(d.at).toLocaleString('ru-RU') + '.'
+    : 'Обновлено в ' + new Date(d.at).toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' }) + ', данные обновляются сами.';
+}
+async function refresh() {
+  const old = readCache() || {};
+  try {
+    const season = pickSeason(await get('tables_v2.json'));
+    const me = season.tables.championship.find(isMe);
+    if (!me) throw new Error('Торпедо не найдено');
+    const stage = (season.stages || []).find(s => s.type === 'regular');
+    const d = { at: Date.now(), season: season, teamId: me.id, games: old.games, roster: old.roster, stats: old.stats };
+    renderAll(d);
+    if (stage) {
+      const [g, p] = await Promise.allSettled([loadGames(stage.id, me.id), loadPlayers(stage.id, me.id)]);
+      if (g.status === 'fulfilled') d.games = g.value;
+      if (p.status === 'fulfilled') { d.roster = p.value.roster; d.stats = p.value.stats; }
+      renderAll(d);
+    }
+    saveCache(d);
+  } catch (e) {
+    if (old.season) renderAll(old, true);
+    else $('status').textContent = 'Источник временно недоступен.';
+  }
+}
+const cached = readCache();
+if (cached && cached.season) renderAll(cached, true);
+refresh();
+setInterval(() => { if (!document.hidden) refresh(); }, 5 * 60 * 1000);
+
+/* ---------- карточка игрока ---------- */
+const POS = { goaltender: 'Вратарь', defensemen: 'Защитник', forward: 'Нападающий' };
+const flat = (o, pre, out) => {
+  out = out || {};
+  Object.keys(o || {}).forEach(k => {
+    const v = o[k], key = pre ? pre + '.' + k : k;
+    if (v == null || v === '' || Array.isArray(v)) return;
+    if (typeof v === 'object') { if (!pre) flat(v, key, out); return; }
+    out[key] = v;
+  });
+  return out;
+};
+function playerInfo(p, e) {
+  const f = Object.assign({}, flat(e), flat(p));
+  const find = re => { const k = Object.keys(f).find(k => re.test(k.split('.').pop())); return k ? f[k] : null; };
+  let photo = null;
+  Object.keys(f).some(k => {
+    const v = f[k];
+    if (/image|photo|foto|avatar|portrait|pic|img/i.test(k) && typeof v === 'string' && /^(https?:)?\/\//i.test(v)) { photo = v.indexOf('//') === 0 ? 'https:' + v : v; return true; }
+    return false;
+  });
+  const fmtDate = ms => new Date(ms).toLocaleDateString('ru-RU', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/Moscow' });
+  const rows = [];
+  const h = find(/^(height|growth|rost)$/i);
+  if (h != null) { const n = num(h); rows.push(['Рост', n && n >= 100 && n <= 250 ? n + ' см' : String(h)]); }
+  const w = find(/^(weight|ves)$/i);
+  if (w != null) { const n = num(w); rows.push(['Вес', n && n >= 40 && n <= 200 ? n + ' кг' : String(w)]); }
+  const b = find(/^(birth_?date|birthday|date_of_birth|dob|born)$/i);
+  let birth = null;
+  if (b != null) {
+    const n = num(b);
+    let d = n != null && n > 1e4 ? new Date(n < 1e11 ? n * 1000 : n) : null;
+    if (!d) { const m = String(b).match(/^(\d{1,2})\.(\d{1,2})\.(\d{4})$/); d = m ? new Date(Date.UTC(+m[3], +m[2] - 1, +m[1])) : new Date(b); }
+    if (d && !isNaN(d)) {
+      birth = fmtDate(d.getTime());
+      const now = new Date(); let age = now.getFullYear() - d.getUTCFullYear();
+      if (now < new Date(now.getFullYear(), d.getUTCMonth(), d.getUTCDate())) age--;
+      rows.push(['Дата рождения', birth]);
+      if (age > 10 && age < 60) rows.push(['Возраст', age + ' лет']);
+    }
+  }
+  if (!birth) { const a = find(/^age$/i); if (a != null) rows.push(['Возраст', a + ' лет']); }
+  const st0 = find(/^(stick|hand|grip|shoots|catches|handedness)$/i);
+  if (st0 != null) rows.push(['Хват', /^(l|лев)/i.test(String(st0)) ? 'Левый' : /^(r|прав)/i.test(String(st0)) ? 'Правый' : String(st0)]);
+  const co = find(/^(country|nationality|citizenship|country_name)$/i);
+  if (co != null) rows.push(['Страна', String(co)]);
+  const ci = find(/^(birth_?place|birth_city|city|hometown)$/i);
+  if (ci != null) rows.push(['Родом из', String(ci)]);
+  const s2 = e ? statMap(e) : {};
+  if (n0(s2.gp) > 0) {
+    rows.push(['Игры в сезоне', st(s2.gp)]);
+    if (p.role_key !== 'goaltender') rows.push(['Голы / передачи / очки', st(s2.g) + ' / ' + st(s2.a) + ' / ' + st(s2.pts)]);
+  }
+  return {
+    name: f.name || '',
+    num: num(f.shirt_number),
+    pos: POS[f.role_key] || '',
+    photo: photo,
+    rows: rows,
+    debug: Object.keys(f).map(k => k + ': ' + String(f[k]).slice(0, 80)).join('\n')
+  };
+}
+function openPlayer(id) {
+  if (!lastData) return;
+  const same2 = x => String(x.id) === String(id);
+  const p = (lastData.roster || []).map(x => x.player || x).find(same2);
+  if (!p) return;
+  const e = (lastData.stats || []).map(x => x.player || x).find(same2);
+  const info = playerInfo(p, e);
+  const sub = [info.num != null ? '№ ' + info.num : '', info.pos].filter(Boolean).join(' · ');
+  $('pbody').innerHTML = '<h3>' + esc(info.name) + '</h3><div class="pm-sub">' + esc(sub) + '</div>' +
+    (info.rows.map(r => '<div class="pm-row"><span>' + esc(r[0]) + '</span><span>' + esc(r[1]) + '</span></div>').join('') || '<p class="note">Подробных данных об игроке пока нет.</p>') +
+    '<details><summary>Все данные из источника</summary><pre>' + esc(info.debug) + '</pre></details>';
+  if (info.photo) {
+    const img = new Image();
+    img.className = 'pm-photo'; img.alt = ''; img.referrerPolicy = 'no-referrer';
+    img.onerror = () => img.remove();
+    img.src = info.photo;
+    $('pbody').prepend(img);
+  }
+  $('pmodal').classList.add('show');
+  $('pmodal').setAttribute('aria-hidden', 'false');
+  document.body.style.overflow = 'hidden';
+}
+function closePlayer() {
+  $('pmodal').classList.remove('show');
+  $('pmodal').setAttribute('aria-hidden', 'true');
+  document.body.style.overflow = '';
+}
+$('players').addEventListener('click', ev => { const c = ev.target.closest('.player'); if (c) openPlayer(c.dataset.id); });
+$('players').addEventListener('keydown', ev => { if (ev.key === 'Enter' || ev.key === ' ') { const c = ev.target.closest('.player'); if (c) { ev.preventDefault(); openPlayer(c.dataset.id); } } });
+$('pmx').addEventListener('click', closePlayer);
+$('pmodal').addEventListener('click', ev => { if (ev.target === $('pmodal')) closePlayer(); });
+document.addEventListener('keydown', ev => { if (ev.key === 'Escape') closePlayer(); });
+
+/* ---------- карточка матча ---------- */
+const PERIOD_KEYS = [['first_period', '1-й период'], ['second_period', '2-й период'], ['third_period', '3-й период'], ['overtime', 'Овертайм'], ['bullitt', 'Буллиты']];
+function openMatch(id) {
+  if (!lastData) return;
+  const g = (lastData.games || []).find(x => String(ev(x).id) === String(id));
+  if (!g) return;
+  const e = ev(g), a = e.team_a || {}, b = e.team_b || {};
+  const t = tsOf(e);
+  const d = t ? new Date(t).toLocaleDateString('ru-RU', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/Moscow' }) : '';
+  const m = hasScore(e.score) ? e.score.trim().match(/^(\d+)\s*:\s*(\d+)$/) : null;
+  const rowsHtml = rows => rows.map(r => '<div class="pm-row"><span>' + esc(r[0]) + '</span><span>' + esc(r[1]) + '</span></div>').join('');
+  const sc = e.scores || {};
+  const per = rowsHtml(PERIOD_KEYS.filter(([k]) => hasScore(sc[k])).map(([k, l]) => [l, String(sc[k]).replace(/\s+/g, '')]));
+  const info = [];
+  if (e.stage_name) info.push(['Турнир', e.stage_name]);
+  if (e.location) info.push(['Город', e.location]);
+  let html = '<h3>' + esc(a.name) + ' — ' + esc(b.name) + '</h3><div class="pm-sub">' + esc(d) + '</div><div class="mt-score" id="mt-score"></div>';
+  if (per) html += '<div class="mt-h">По периодам</div>' + per;
+  html += rowsHtml(info);
+  if (e.khl_id && e.outer_stage_id) html += '<a class="mt-link" href="https://www.khl.ru/game/' + encodeURIComponent(e.outer_stage_id) + '/' + encodeURIComponent(e.khl_id) + '/protocol/" target="_blank" rel="noopener">Протокол матча на khl.ru</a>';
+  html += '<details><summary>Все данные матча из источника</summary><pre>' + esc(JSON.stringify(e, null, 1).slice(0, 4000)) + '</pre></details>';
+  $('pbody').innerHTML = html;
+  const sb = $('mt-score');
+  const logo = u => {
+    if (!u || !/^https?:\/\//i.test(u)) return;
+    const i = new Image(); i.alt = ''; i.referrerPolicy = 'no-referrer';
+    i.onerror = () => i.remove();
+    i.src = u; sb.appendChild(i);
+  };
+  logo(a.image);
+  const sp = document.createElement('div');
+  sp.className = 'mt-big'; sp.textContent = m ? m[1] + ' : ' + m[2] : '—';
+  sb.appendChild(sp);
+  logo(b.image);
+  $('pmodal').classList.add('show');
+  $('pmodal').setAttribute('aria-hidden', 'false');
+  document.body.style.overflow = 'hidden';
+}
+$('results').addEventListener('click', ev2 => { const c = ev2.target.closest('.match'); if (c && c.dataset.gid) openMatch(c.dataset.gid); });
+$('results').addEventListener('keydown', ev2 => { if (ev2.key === 'Enter' || ev2.key === ' ') { const c = ev2.target.closest('.match'); if (c && c.dataset.gid) { ev2.preventDefault(); openMatch(c.dataset.gid); } } });
+
+/* ---------- меню и вкладки ---------- */
+const menu = $('menu'), overlay = $('overlay');
+const toggle = () => { menu.classList.toggle('open'); overlay.classList.toggle('show'); };
+$('burger').addEventListener('click', toggle);
+overlay.addEventListener('click', toggle);
+menu.querySelectorAll('a').forEach(a => a.addEventListener('click', toggle));
+document.querySelectorAll('.tab').forEach(tab => tab.addEventListener('click', () => {
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  tab.classList.add('active');
+  $('upcoming').classList.add('hidden');
+  $('results').classList.add('hidden');
+  $(tab.dataset.t).classList.remove('hidden');
+}));
+</script>
+</body>
+</html>
+ 
