@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Winx Club — Мир фей</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Trebuchet MS', Arial, sans-serif;
+    color: #fff;
+    background: linear-gradient(160deg, #2a0a4a, #6a1b9a 40%, #c2185b 100%);
+    background-attachment: fixed;
+    min-height: 100vh;
+  }
+  nav {
+    position: sticky; top: 0; z-index: 10;
+    display: flex; flex-wrap: wrap; justify-content: center; gap: 8px;
+    padding: 12px;
+    background: rgba(30, 5, 55, 0.85);
+    backdrop-filter: blur(6px);
+  }
+  nav a {
+    color: #ffd6f5; text-decoration: none; font-weight: bold;
+    padding: 8px 14px; border-radius: 20px;
+    transition: 0.3s;
+  }
+  nav a:hover { background: #ff4fc3; color: #fff; transform: scale(1.08); }
+  header { text-align: center; padding: 70px 20px 50px; }
+  header h1 {
+    font-size: clamp(2.4rem, 8vw, 5rem);
+    background: linear-gradient(90deg, #ffe45e, #ff6ec7, #6ee7ff, #ffe45e);
+    background-size: 300% 100%;
+    -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: shine 6s linear infinite;
+  }
+  @keyframes shine { to { background-position: 300% 0; } }
+  header p { font-size: 1.3rem; margin-top: 14px; color: #ffe9fb; }
+  .btn {
+    display: inline-block; margin-top: 26px; padding: 14px 32px;
+    border: none; border-radius: 30px; cursor: pointer;
+    font-size: 1.1rem; font-weight: bold; color: #fff; text-decoration: none;
+    background: linear-gradient(90deg, #ff4fc3, #ff9a3c);
+    box-shadow: 0 6px 20px rgba(255, 79, 195, 0.5);
+    transition: 0.3s;
+  }
+  .btn:hover { transform: translateY(-3px) scale(1.05); }
+  section { max-width: 1100px; margin: 0 auto; padding: 50px 20px; }
+  h2 { text-align: center; font-size: 2.2rem; margin-bottom: 30px; color: #ffe45e; text-shadow: 0 0 14px #ff6ec7; }
+  .about p { font-size: 1.15rem; line-height: 1.7; text-align: center; max-width: 800px; margin: 0 auto; }
+  .fairies { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 22px; }
+  .card {
+    border-radius: 22px; padding: 24px;
+    background: rgba(255, 255, 255, 0.12);
+    border: 2px solid rgba(255, 255, 255, 0.25);
+    backdrop-filter: blur(4px);
+    transition: 0.35s;
+  }
+  .card:hover { transform: translateY(-8px) rotate(-1deg); box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4); }
+  .card .emoji { font-size: 3.2rem; }
+  .card h3 { margin: 8px 0 4px; font-size: 1.5rem; }
+  .card .planet { font-style: italic; opacity: 0.85; margin-bottom: 10px; }
+  .card p { line-height: 1.5; }
+  .card .tag { display: inline-block; margin-top: 10px; padding: 4px 12px; border-radius: 14px; font-size: 0.9rem; font-weight: bold; }
+  .bloom { border-color: #ffb347; } .bloom .tag { background: #ff9a3c; }
+  .stella { border-color: #ffd700; } .stella .tag { background: #e6a800; }
+  .flora { border-color: #7bed9f; } .flora .tag { background: #2ecc71; }
+  .musa { border-color: #ff6b9d; } .musa .tag { background: #e84393; }
+  .tecna { border-color: #b388ff; } .tecna .tag { background: #8e44ad; }
+  .aisha { border-color: #4dd0e1; } .aisha .tag { background: #0097a7; }
+  .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
+  .pic {
+    height: 200px; border-radius: 20px; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; text-align: center;
+    font-size: 3rem; cursor: pointer; transition: 0.4s; position: relative; overflow: hidden;
+  }
+  .pic span { font-size: 1rem; font-weight: bold; margin-top: 8px; }
+  .pic:hover { transform: scale(1.07) rotate(2deg); filter: brightness(1.2); }
+  .p1 { background: linear-gradient(135deg, #ff9a3c, #ff4fc3); }
+  .p2 { background: linear-gradient(135deg, #ffe45e, #ff9a3c); }
+  .p3 { background: linear-gradient(135deg, #2ecc71, #a8ff78); }
+  .p4 { background: linear-gradient(135deg, #e84393, #6a1b9a); }
+  .p5 { background: linear-gradient(135deg, #8e44ad, #4dd0e1); }
+  .p6 { background: linear-gradient(135deg, #0097a7, #6ee7ff); }
+  .transforms { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; }
+  .tf { background: rgba(0, 0, 0, 0.3); border-radius: 18px; padding: 20px; text-align: center; }
+  .tf h3 { color: #6ee7ff; margin-bottom: 8px; }
+  .quiz-box {
+    max-width: 640px; margin: 0 auto; padding: 30px;
+    background: rgba(0, 0, 0, 0.35); border-radius: 26px; text-align: center;
+  }
+  .quiz-box h3 { font-size: 1.4rem; margin-bottom: 18px; }
+  .answer {
+    display: block; width: 100%; margin: 10px 0; padding: 14px;
+    border: 2px solid #ff6ec7; border-radius: 16px; cursor: pointer;
+    background: transparent; color: #fff; font-size: 1.05rem; transition: 0.25s;
+  }
+  .answer:hover { background: #ff4fc3; transform: scale(1.03); }
+  .progress { height: 8px; border-radius: 4px; background: rgba(255, 255, 255, 0.2); margin-bottom: 20px; }
+  .progress div { height: 100%; width: 0; border-radius: 4px; background: linear-gradient(90deg, #ffe45e, #ff4fc3); transition: 0.4s; }
+  .result-emoji { font-size: 5rem; }
+  .links { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+  .links a {
+    display: block; padding: 20px; border-radius: 18px; text-align: center;
+    background: rgba(255, 255, 255, 0.14); color: #fff; text-decoration: none;
+    font-weight: bold; border: 2px solid rgba(255, 255, 255, 0.3); transition: 0.3s;
+  }
+  .links a:hover { background: #ff4fc3; transform: translateY(-5px); }
+  footer { text-align: center; padding: 30px; background: rgba(0, 0, 0, 0.4); }
+  .star { position: fixed; top: -20px; pointer-events: none; z-index: 5; animation: fall linear forwards; }
+  @keyframes fall { to { transform: translateY(110vh) rotate(360deg); opacity: 0; } }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#home">Главная</a>
+  <a href="#fairies">Феи</a>
+  <a href="#gallery">Галерея</a>
+  <a href="#transform">Превращения</a>
+  <a href="#quiz">Тест</a>
+  <a href="#links">Ссылки</a>
+</nav>
+
+<header id="home">
+  <h1>✨ WINX CLUB ✨</h1>
+  <p>Шесть фей. Одна магия. Бесконечная дружба!</p>
+  <a href="#quiz" class="btn">Какая ты фея? 🔮</a>
+</header>
+
+<section class="about">
+  <h2>О мире Винкс</h2>
+  <p>
+    Винкс — это команда юных фей, которые учатся в школе Алфея в волшебном измерении.
+    Вместе с Волшебниками из Рэд Фонтейн они защищают магический мир от Ведьм Трикс
+    и других злодеев. Их главная сила — дружба, а главное правило: никогда не сдаваться!
+  </p>
+</section>
+
+<section id="fairies">
+  <h2>🧚 Феи Винкс</h2>
+  <div class="fairies">
+    <div class="card bloom">
+      <div class="emoji">🔥</div>
+      <h3>Блум</h3>
+      <div class="planet">Планета Домино</div>
+      <p>Предводительница Винкс, хранительница Пламени Дракона. Смелая, добрая и всегда готова прийти на помощь.</p>
+      <span class="tag">Сила: Пламя Дракона</span>
+    </div>
+    <div class="card stella">
+      <div class="emoji">☀️</div>
+      <h3>Стелла</h3>
+      <div class="planet">Планета Солярия</div>
+      <p>Принцесса Солнца и Луны. Королева моды и шопинга, но в трудную минуту — настоящий герой.</p>
+      <span class="tag">Сила: Солнце и Луна</span>
+    </div>
+    <div class="card flora">
+      <div class="emoji">🌸</div>
+      <h3>Флора</h3>
+      <div class="planet">Планета Линфея</div>
+      <p>Фея природы. Нежная, заботливая, любит растения. Но если тронуть её друзей — берегитесь!</p>
+      <span class="tag">Сила: Природа</span>
+    </div>
+    <div class="card musa">
+      <div class="emoji">🎵</div>
+      <h3>Муза</h3>
+      <div class="planet">Планета Мелодия</div>
+      <p>Фея музыки. Обожает любые звуки и ритмы, не расстаётся с наушниками. Прямая и честная.</p>
+      <span class="tag">Сила: Музыка</span>
+    </div>
+    <div class="card tecna">
+      <div class="emoji">💻</div>
+      <h3>Текна</h3>
+      <div class="planet">Планета Зенит</div>
+      <p>Фея технологий. Гений науки, всё просчитывает до мелочей и знает вероятность любого события.</p>
+      <span class="tag">Сила: Технологии</span>
+    </div>
+    <div class="card aisha">
+      <div class="emoji">🌊</div>
+      <h3>Лейла (Аиша)</h3>
+      <div class="planet">Планета Андрос</div>
+      <p>Фея волн и морфикса. Спортивная, сильная и очень верная подруга, всегда держит слово.</p>
+      <span class="tag">Сила: Волны</span>
+    </div>
+  </div>
+</section>
+
+<section id="gallery">
+  <h2>🖼️ Галерея</h2>
+  <div class="gallery">
+    <div class="pic p1">🔥<span>Блум</span></div>
+    <div class="pic p2">☀️<span>Стелла</span></div>
+    <div class="pic p3">🌸<span>Флора</span></div>
+    <div class="pic p4">🎵<span>Муза</span></div>
+    <div class="pic p5">💻<span>Текна</span></div>
+    <div class="pic p6">🌊<span>Лейла</span></div>
+  </div>
+  <p style="text-align:center;margin-top:16px;opacity:.8">Нажми на любую карточку — посыплются звёздочки!</p>
+</section>
+
+<section id="transform">
+  <h2>💫 Превращения</h2>
+  <div class="transforms">
+    <div class="tf"><h3>Чармикс</h3><p>Первая ступень силы: крылышки и первые заклинания.</p></div>
+    <div class="tf"><h3>Энчантикс</h3><p>Феи получают силу через испытания и спасают целые миры.</p></div>
+    <div class="tf"><h3>Believix</h3><p>Сила веры: феи защищают тех, кто верит в магию.</p></div>
+    <div class="tf"><h3>Sirenix</h3><p>Подводная магия, дарованная океаном, и сила Лемурийской жемчужины.</p></div>
+    <div class="tf"><h3>Harmonix</h3><p>Магия гармонии и сила настоящей дружбы.</p></div>
+    <div class="tf"><h3>Butterflix</h3><p>Бабочки-феи: нежная сила и забота о магических существах.</p></div>
+  </div>
+</section>
+
+<section id="quiz">
+  <h2>🔮 Какая ты фея Винкс?</h2>
+  <div class="quiz-box">
+    <div class="progress"><div id="bar"></div></div>
+    <div id="quizContent"></div>
+  </div>
+</section>
+
+<section id="links">
+  <h2>🔗 Полезные ссылки</h2>
+  <div class="links">
+    <a href="https://winx.fandom.com/ru/wiki/" target="_blank" rel="noopener">📚 Вики про Винкс</a>
+    <a href="https://www.youtube.com/results?search_query=winx+club" target="_blank" rel="noopener">▶️ Видео на YouTube</a>
+    <a href="https://www.google.com/search?q=winx+club&tbm=isch" target="_blank" rel="noopener">🖼️ Картинки Винкс</a>
+    <a href="https://ru.wikipedia.org/wiki/Winx_Club" target="_blank" rel="noopener">🌐 Википедия</a>
+  </div>
+</section>
+
+<footer>
+  Сделано с ✨ магией ✨ для всех фанатов Винкс • Фан-сайт, не официальный
+</footer>
+
+<script>
+  // Звёздочки при клике на карточки галереи
+  function sparkle(x, y) {
+    const symbols = ['✨', '⭐', '💖', '🌟', '💫'];
+    for (let i = 0; i < 14; i++) {
+      const s = document.createElement('div');
+      s.className = 'star';
+      s.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+      s.style.left = (x + (Math.random() * 160 - 80)) + 'px';
+      s.style.top = (y - 40) + 'px';
+      s.style.fontSize = (16 + Math.random() * 20) + 'px';
+      s.style.animationDuration = (2 + Math.random() * 2) + 's';
+      document.body.appendChild(s);
+      setTimeout(() => s.remove(), 4200);
+    }
+  }
+  document.querySelectorAll('.pic').forEach(p => {
+    p.addEventListener('click', e => sparkle(e.clientX, e.clientY));
+  });
+
+  // Тест
+  const questions = [
+    { q: 'Как ты проводишь свободный вечер?', a: [
+      ['Гуляю на природе или ухаживаю за цветами', 'flora'],
+      ['Слушаю музыку на полную громкость', 'musa'],
+      ['Собираю гаджеты и кодю', 'tecna'],
+      ['Тренируюсь или плаваю', 'aisha'],
+      ['Выбираю наряды и иду по магазинам', 'stella'],
+      ['Придумываю, как спасти друзей', 'bloom'] ] },
+    { q: 'Твоя главная черта?', a: [
+      ['Смелость и лидерство', 'bloom'],
+      ['Стиль и уверенность', 'stella'],
+      ['Доброта и забота', 'flora'],
+      ['Честность и прямота', 'musa'],
+      ['Логика и ум', 'tecna'],
+      ['Верность и сила воли', 'aisha'] ] },
+    { q: 'Что тебе нужно для идеального дня?', a: [
+      ['Наушники и хороший плейлист', 'musa'],
+      ['Солнце и новое платье', 'stella'],
+      ['Тихий сад', 'flora'],
+      ['Быстрый интернет и новый проект', 'tecna'],
+      ['Море и волны', 'aisha'],
+      ['Верные друзья рядом', 'bloom'] ] },
+    { q: 'Как ты решаешь проблемы?', a: [
+      ['Просчитываю все варианты', 'tecna'],
+      ['Действую напролом, сердцем', 'bloom'],
+      ['Договариваюсь по-хорошему', 'flora'],
+      ['Говорю всё как есть', 'musa'],
+      ['Беру волю в кулак и иду до конца', 'aisha'],
+      ['Нахожу красивое решение', 'stella'] ] },
+    { q: 'Какая стихия тебе ближе?', a: [
+      ['Огонь', 'bloom'],
+      ['Свет солнца и луны', 'stella'],
+      ['Растения и земля', 'flora'],
+      ['Звук и вибрации', 'musa'],
+      ['Электричество и данные', 'tecna'],
+      ['Вода', 'aisha'] ] }
+  ];
+
+  const fairies = {
+    bloom: ['🔥', 'Блум', 'Ты прирождённый лидер! Смелая, добрая и сильная — друзья идут за тобой в огонь и воду.'],
+    stella: ['☀️', 'Стелла', 'Ты яркая звезда! Уверенная, стильная и душа любой компании.'],
+    flora: ['🌸', 'Флора', 'Ты нежная и заботливая. Умеешь слушать, а твоя доброта — настоящая магия.'],
+    musa: ['🎵', 'Муза', 'Ты живёшь музыкой! Честная, эмоциональная и всегда говоришь, что думаешь.'],
+    tecna: ['💻', 'Текна', 'Ты умница! Логика, технологии и холодный расчёт — твои суперсилы.'],
+    aisha: ['🌊', 'Лейла', 'Ты сильная и верная! Спорт, воля и преданность друзьям — это про тебя.']
+  };
+
+  let step = 0;
+  let scores = {};
+  const box = document.getElementById('quizContent');
+  const bar = document.getElementById('bar');
+
+  function showQuestion() {
+    bar.style.width = (step / questions.length * 100) + '%';
+    const item = questions[step];
+    box.innerHTML = '<h3>' + item.q + '</h3>';
+    item.a.forEach(([text, key]) => {
+      const b = document.createElement('button');
+      b.className = 'answer';
+      b.textContent = text;
+      b.onclick = () => {
+        scores[key] = (scores[key] || 0) + 1;
+        step++;
+        step < questions.length ? showQuestion() : showResult();
+      };
+      box.appendChild(b);
+    });
+  }
+
+  function showResult() {
+    bar.style.width = '100%';
+    const best = Object.keys(scores).sort((a, b) => scores[b] - scores[a])[0];
+    const [emoji, name, text] = fairies[best];
+    box.innerHTML =
+      '<div class="result-emoji">' + emoji + '</div>' +
+      '<h3>Ты — ' + name + '!</h3>' +
+      '<p style="line-height:1.6;margin-bottom:10px">' + text + '</p>' +
+      '<button class="btn" id="again">Пройти ещё раз</button>';
+    sparkle(window.innerWidth / 2, window.innerHeight / 2);
+    document.getElementById('again').onclick = () => { step = 0; scores = {}; showQuestion(); };
+  }
+
+  showQuestion();
+</script>
+</body>
+</html>
