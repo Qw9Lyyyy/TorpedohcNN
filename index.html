@@ -1230,6 +1230,18 @@ $('install').addEventListener('click', async () => {
 });
 addEventListener('appinstalled', () => { $('install').hidden = true; });
 </script>
+  <button id="push-btn" style="position:fixed;left:12px;bottom:12px;z-index:9999;padding:10px 14px;border:0;border-radius:20px;background:#0f1f3d;color:#f5ecd7;font-size:14px;">🔔 Включить уведомления</button>
+<script>
+document.getElementById('push-btn').addEventListener('click', function () {
+  window.OneSignalDeferred = window.OneSignalDeferred || [];
+  OneSignalDeferred.push(async function (OneSignal) {
+    await OneSignal.Notifications.requestPermission();
+    if (OneSignal.User.PushSubscription.optedIn) {
+      document.getElementById('push-btn').textContent = '✅ Уведомления включены';
+    }
+  });
+});
+</script>
 </body>
 </html>
  
