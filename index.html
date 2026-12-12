@@ -1246,6 +1246,30 @@ document.getElementById('push-btn').addEventListener('click', function () {
   });
 });
 </script>
+  <script>
+async function loadGames(stageId, tid) {
+  const all = [];
+  for (let from = 1; from <= 30; from += 6) {
+    const pages = await Promise.all([0, 1, 2, 3, 4, 5].map(i =>
+      get('events_v2.json', { stage_id: stageId, page: from + i, 'q[team_a_or_team_b_in][]': tid, locale: 'ru' })));
+    pages.forEach(b => { if (Array.isArray(b)) all.push(...b); });
+    if (pages.some(b => !Array.isArray(b) || b.length < 16)) break;
+  }
+  return all;
+}
+async function loadPlayers(stageId, tid) {
+  const r = await get('team_v2.json', { id: tid, stage_id: stageId, locale: 'ru' });
+  const roster = (r && r.team && r.team.players) || [];
+  const ids = [...new Set(roster.map(x => (x.player || x).id))];
+  const parts = [];
+  for (let i = 0; i < ids.length; i += 12) parts.push(ids.slice(i, i + 12));
+  const res = await Promise.all(parts.map(c =>
+    get('players_v2.json', { stage_id: stageId, locale: 'ru', 'q[id_in][]': c })));
+  const stats = [];
+  res.forEach(x => { if (Array.isArray(x)) stats.push(...x); });
+  return { roster: roster, stats: stats };
+}
+  </script>
 </body>
 </html>
  
