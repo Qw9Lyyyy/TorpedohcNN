@@ -1,0 +1,79 @@
+name: notify-before-match
+on:
+  schedule:
+    - cron: '*/10 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check matches and send push
+        env:
+          ONESIGNAL_API_KEY: ${{ secrets.ONESIGNAL_API_KEY }}
+        run: |
+          python3 - <<'PY'
+          import json, os, time, urllib.request, urllib.parse
+          APP = '0a7135c6-468a-42c3-96c5-71df20f40bce'
+          API = 'https://khl.api.webcaster.pro/api/khl_mobile/'
+          def get(path, params):
+              url = API + path + '?' + urllib.parse.urlencode(params, doseq=True)
+              return json.load(urllib.request.urlopen(url, timeout=30))
+          seasons = get('tables_v2.json', {})
+          seasons = [s for s in seasons if s.get('tables', {}).get('championship')]
+          seasons.sort(key=lambda s: s['season'], reverse=True)
+          season = seasons[0]
+          me = [t for t in season['tables']['championship'] if 'торпедо' in t['name'].lower()][0]
+          stage = [s for s in season['stages'] if s['type'] == 'regular'][0]
+          games = []
+          for page in range(1, 31):
+              body = get('events_v2.json', {'stage_id': stage['id'], 'page': page, 'q[team_a_or_team_b_in][]': me['id'], 'locale': 'ru'})
+              if not body:
+                  break
+              games += body
+              if len(body) < 16:
+                  break
+          try:
+              sent = json.load(open('sent.json'))
+          except Exception:
+              sent = []
+          now = time.time()
+          changed = False
+          for g in games:
+              e = g.get('event', g)
+              if e.get('game_state_key') != 'not_yet_started':
+                  continue
+              v = float(e['start_at'])
+              start = v / 1000 if v > 1e11 else v
+              left = (start - now) / 60
+              gid = str(e['id'])
+              if 50 <= left <= 70 and gid not in sent:
+                  a = e['team_a']['name']
+                  b = e['team_b']['name']
+                  msk = time.gmtime(start + 3 * 3600)
+                  hm = '%02d:%02d' % (msk.tm_hour, msk.tm_min)
+                  payload = {
+                      'app_id': APP,
+                      'included_segments': ['Subscribed Users'],
+                      'headings': {'en': 'Матч через час'},
+                      'contents': {'en': a + ' — ' + b + ', начало в ' + hm + ' мск'},
+                      'url': 'https://qw9lyyyy.github.io/TorpedohcNN/'
+                  }
+                  req = urllib.request.Request('https://api.onesignal.com/notifications', data=json.dumps(payload).encode(), headers={'Content-Type': 'application/json', 'Authorization': 'Key ' + os.environ['ONESIGNAL_API_KEY']})
+                  print(urllib.request.urlopen(req, timeout=30).read().decode())
+                  sent.append(gid)
+                  changed = True
+          if changed:
+              json.dump(sent, open('sent.json', 'w'))
+          PY
+      - name: Save sent list
+        run: |
+          if [ -n "$(git status --porcelain sent.json 2>/dev/null)" ] || [ -f sent.json ]; then
+            git config user.name "bot"
+            git config user.email "bot@users.noreply.github.com"
+            git add sent.json
+            git commit -m "sent list" || true
+            git push || true
+          fi
