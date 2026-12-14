@@ -1270,6 +1270,20 @@ async function loadPlayers(stageId, tid) {
   return { roster: roster, stats: stats };
 }
   </script>
+  <script>
+(function () {
+  if (localStorage.getItem('torpedo-live-v2')) return;
+  var b = document.createElement('div');
+  b.id = 'first-load';
+  b.style.cssText = 'position:fixed;left:12px;right:12px;top:70px;z-index:9999;padding:10px 14px;border-radius:12px;background:#0f1f3d;color:#f1e6d0;font-size:14px;text-align:center;border:2px solid #c8102e';
+  b.textContent = 'Первая загрузка может занять до минуты, всё в порядке, данные подтягиваются.';
+  document.body.appendChild(b);
+  var t = setInterval(function () {
+    if (localStorage.getItem('torpedo-live-v2')) { b.remove(); clearInterval(t); }
+  }, 500);
+  setTimeout(function () { b.remove(); clearInterval(t); }, 90000);
+})();
+  </script>
 </body>
 </html>
  
