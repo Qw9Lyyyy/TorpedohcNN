@@ -340,7 +340,7 @@ const hasScore = v => typeof v === 'string' && /^\d+\s*:\s*\d+$/.test(v.trim());
 const isMe = t => /торпедо/i.test((t && t.name) || '');
 const ev = g => g.event || g;
 const tsOf = e => { const v = num(e.start_at); return v == null ? 0 : (v < 1e11 ? v * 1000 : v); };
-let teamId = null, lastData = null, slot = Promise.resolve(), lastReq = 0;
+var teamId = null, lastData = null, slot = Promise.resolve(), lastReq = 0;
 
 /* ---------- запросы (не чаще раза в 0,7 с) ---------- */
 function get(path, params) {
