@@ -18,9 +18,16 @@ jobs:
           import json, os, time, urllib.request, urllib.parse
           APP = '0a7135c6-468a-42c3-96c5-71df20f40bce'
           API = 'https://khl.api.webcaster.pro/api/khl_mobile/'
+                    import time as _t
           def get(path, params):
               url = API + path + '?' + urllib.parse.urlencode(params, doseq=True)
-              return json.load(urllib.request.urlopen(url, timeout=30))
+              for attempt in range(3):
+                  try:
+                      return json.load(urllib.request.urlopen(url, timeout=30))
+                  except Exception:
+                      if attempt == 2:
+                          raise
+                      _t.sleep(5)
           seasons = get('tables_v2.json', {})
           seasons = [s for s in seasons if s.get('tables', {}).get('championship')]
           seasons.sort(key=lambda s: s['season'], reverse=True)
