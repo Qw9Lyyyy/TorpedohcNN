@@ -18,7 +18,7 @@ jobs:
           import json, os, time, urllib.request, urllib.parse
           APP = '0a7135c6-468a-42c3-96c5-71df20f40bce'
           API = 'https://khl.api.webcaster.pro/api/khl_mobile/'
-                    import time as _t
+          import time as _t
           def get(path, params):
               url = API + path + '?' + urllib.parse.urlencode(params, doseq=True)
               for attempt in range(3):
